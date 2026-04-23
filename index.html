@@ -1,0 +1,677 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Breathe Easy premium smart DIY air purifier platform with AQI intelligence, interactive builds, and measurable impact." />
+    <title>Breathe Easy | Smart DIY Air Purifier Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="particles" aria-hidden="true"></div>
+    <div class="gradient-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Floating Cart -->
+    <button class="floating-cart" id="floatingCart" type="button" aria-label="Open cart">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-drawer-overlay" id="cartOverlay"></div>
+      <div class="cart-drawer-panel glass-card">
+        <div class="cart-header">
+          <h3>&#128722; Your Cart</h3>
+          <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="cartTotal">&#8377;0</strong>
+          </div>
+          <button class="primary-action full" id="checkoutBtn" type="button">Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="app-header" id="appHeader">
+      <a class="brand" href="#" aria-label="Breathe Easy home">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.85 0 3.58-.5 5.07-1.37"/><path d="M17 8c-2 0-4 2-4 4s2 4 4 4 4-2 4-4-2-4-4-4z"/><circle cx="12" cy="12" r="2"/></svg>
+        </span>
+        <span>Breathe Easy</span>
+      </a>
+
+      <nav class="tabs" aria-label="Primary sections">
+        <button class="tab active" data-screen="dashboard">
+          <span class="tab-icon">&#128202;</span>
+          <span>AQI</span>
+        </button>
+        <button class="tab" data-screen="diy">
+          <span class="tab-icon">&#9881;</span>
+          <span>DIY Build</span>
+        </button>
+        <button class="tab" data-screen="order">
+          <span class="tab-icon">&#128230;</span>
+          <span>Order</span>
+        </button>
+        <button class="tab" data-screen="impact">
+          <span class="tab-icon">&#127757;</span>
+          <span>Impact</span>
+        </button>
+        <button class="tab" data-screen="learn">
+          <span class="tab-icon">&#128218;</span>
+          <span>Learn</span>
+        </button>
+        <button class="tab" data-screen="feedback">
+          <span class="tab-icon">&#128172;</span>
+          <span>Feedback</span>
+        </button>
+        <button class="tab" data-screen="team">
+          <span class="tab-icon">&#128101;</span>
+          <span>Team</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="timer-pill ripple-btn" id="timerBadge" type="button" aria-label="Open purifier timer">
+          <span class="timer-pill-label">Timer</span>
+          <strong id="timerDisplay">--:--</strong>
+        </button>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="theme-icon-sun">&#9728;</span>
+          <span class="theme-icon-moon">&#9790;</span>
+        </button>
+        <button class="pill-button" id="authButton" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="authButtonText">Login</span>
+        </button>
+        <div class="profile-dropdown glass-card" id="profileDropdown" aria-hidden="true">
+          <div class="profile-dropdown-head">
+            <strong id="profileName">Breathe Easy User</strong>
+            <span id="profileEmail">user@example.com</span>
+          </div>
+          <button class="secondary-action full ripple-btn" id="logoutButton" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+    <main class="screen-shell">
+      <!-- DASHBOARD -->
+      <section class="screen active" id="dashboard" aria-labelledby="dashboardTitle">
+        <div class="hero-grid">
+          <div class="hero-copy animate-in">
+            <p class="kicker">Smart environmental system</p>
+            <h1 id="dashboardTitle">Breathe<br/><span class="gradient-text">Easy</span></h1>
+            <p class="hero-text">A human-centered platform that turns air pollution awareness into action through AQI intelligence, DIY purification, behavior nudges, and measurable impact.</p>
+            <div class="hero-actions">
+              <button class="primary-action ripple-btn" data-go="diy">
+                <span>Build purifier</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button class="secondary-action ripple-btn" data-go="order">Order kit</button>
+            </div>
+            <div class="story-strip">
+              <article class="hover-lift">
+                <div class="story-icon">&#9679;</div>
+                <strong>Awareness</strong>
+                <span>AQI, health effects, pollutants</span>
+              </article>
+              <article class="hover-lift">
+                <div class="story-icon">&#9679;</div>
+                <strong>Action</strong>
+                <span>DIY filtration and timers</span>
+              </article>
+              <article class="hover-lift">
+                <div class="story-icon">&#9679;</div>
+                <strong>Impact</strong>
+                <span>Usage, orders, feedback</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="glass-card dashboard-card animate-in" style="--delay:0.15s">
+            <div class="card-head">
+              <div>
+                <p class="kicker">Live AQI intelligence</p>
+                <h2>Smart AQI Dashboard</h2>
+              </div>
+              <label class="location-picker">
+                <span>&#9679;</span>
+                <select id="locationSelect"></select>
+              </label>
+            </div>
+
+            <div class="aqi-layout">
+              <div class="aqi-meter" id="aqiMeter">
+                <span>AQI</span>
+                <strong id="aqiValue">168</strong>
+                <em id="aqiCategory">Unhealthy</em>
+              </div>
+              <div class="chart-panel">
+                <canvas id="trendChart" width="460" height="230" aria-label="AQI trend chart"></canvas>
+              </div>
+            </div>
+            <p class="aqi-health" id="aqiHealth">Reduce outdoor exposure and run filtration indoors.</p>
+
+            <div class="pollutants" id="pollutantList"></div>
+            <div class="alert-box" id="aqiAlert"></div>
+            <div class="insight-grid" id="insightGrid"></div>
+
+            <div class="quick-actions">
+              <button class="ripple-btn" data-action="timer">Start purifier timer</button>
+              <button class="ripple-btn" data-go="diy">View assembly steps</button>
+              <button class="ripple-btn" data-go="learn">Check health tips</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIY BUILD -->
+      <section class="screen" id="diy" aria-labelledby="diyTitle">
+        <div class="section-intro animate-in">
+          <p class="kicker">DIY purifier experience</p>
+          <h2 id="diyTitle">Build Your Own <span class="gradient-text">Air Purifier</span></h2>
+          <p>Multi-stage filtration uses cotton for large dust, charcoal for gases and odor, and fine fabric for smaller particles. The build stays affordable, repairable, and easy to teach.</p>
+        </div>
+
+        <!-- Build Progress Bar -->
+        <div class="build-progress-wrapper animate-in" style="--delay:0.1s">
+          <div class="build-progress-header">
+            <span class="kicker">Build Progress</span>
+            <strong id="buildPercent">0%</strong>
+          </div>
+          <div class="build-progress-track">
+            <span id="buildProgressBar"></span>
+          </div>
+          <p class="build-progress-label" id="buildProgressLabel">Select parts to start building</p>
+        </div>
+
+        <div class="diy-grid">
+          <div class="glass-card purifier-exploded-view animate-in" style="--delay:0.2s">
+            <div class="exploded-toolbar">
+              <div>
+                <h3 class="exploded-title">Interactive purifier model</h3>
+                <p class="exploded-subtitle" id="assemblyModeText">Click the purifier to inspect every internal layer.</p>
+              </div>
+              <button class="secondary-action ripple-btn" id="toggleAssemblyBtn" type="button">Explode purifier</button>
+            </div>
+            <div class="exploded-stage" id="explodedStage">
+              <button class="assembled-purifier ripple-btn" id="assembledPurifier" type="button" aria-label="Toggle purifier assembly state">
+                <span class="assembled-top"></span>
+                <span class="assembled-body"></span>
+                <span class="assembled-base"></span>
+              </button>
+              <div class="exploded-stack" id="explodedStack">
+                <!-- Parts rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card cost-panel animate-in" style="--delay:0.3s">
+            <div class="card-head">
+              <div>
+                <p class="kicker">Part details and controls</p>
+                <h3 id="activePartName">3-in-1 filter</h3>
+              </div>
+              <strong id="buildTotal" class="total-price">&#8377;0</strong>
+            </div>
+            <div class="part-inspector" id="partInspector">
+              <p class="part-detail-copy" id="activePartFunction">Pre-filter, HEPA-style layer, and activated carbon for fine particles and odor control.</p>
+              <div class="part-detail-meta">
+                <span class="part-detail-price" id="activePartPrice">Rs. 320</span>
+                <span class="part-detail-status" id="activePartStatus">Hover a layer to inspect it.</span>
+              </div>
+              <button class="primary-action full ripple-btn" id="detailAddPart" type="button">Add highlighted part</button>
+            </div>
+            <div class="selected-parts-head">
+              <p class="kicker">Current build</p>
+              <span id="selectedPartCount">0 items</span>
+            </div>
+            <div class="selected-parts" id="selectedParts"></div>
+            <button class="primary-action full ripple-btn" id="selectFullBuild" type="button">Add full purifier kit</button>
+            <button class="secondary-action full ripple-btn" id="reassembleBtn" type="button">Reassemble purifier</button>
+            <p class="small-note">Target build range: &#8377;500&ndash;&#8377;1000 depending on reused housing and fan availability.</p>
+          </aside>
+        </div>
+
+        <div class="lower-grid">
+          <div class="glass-card manual-card animate-in" style="--delay:0.35s">
+            <div class="card-head">
+              <div>
+                <p class="kicker">Blueprint manual</p>
+                <h3>Open the build manual</h3>
+              </div>
+              <span class="badge">6 steps</span>
+            </div>
+            <div class="manual-preview" id="openManual" role="button" tabindex="0" aria-label="Open blueprint manual">
+              <div class="manual-preview-sheet">
+                <span class="manual-preview-title">Field Manual</span>
+                <span class="manual-preview-line"></span>
+                <span class="manual-preview-line short"></span>
+                <span class="manual-preview-line"></span>
+                <span class="manual-preview-sketch"></span>
+              </div>
+            </div>
+            <p class="small-note">Tap to unfold a full-screen blueprint with all assembly steps, arrows, and quick notes.</p>
+          </div>
+
+          <div class="glass-card principle-card animate-in" style="--delay:0.4s">
+            <p class="kicker">Working principle</p>
+            <h3>Airflow through layered filtration</h3>
+            <div class="flow-box">
+              <span>Dusty air</span>
+              <span>Cotton</span>
+              <span>Charcoal</span>
+              <span>Clean air</span>
+              <b></b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDER -->
+      <section class="screen" id="order" aria-labelledby="orderTitle">
+        <div class="section-intro animate-in">
+          <p class="kicker">Order and rent system</p>
+          <h2 id="orderTitle">Buy a full kit, launch a <span class="gradient-text">custom build</span>, or rent a purifier.</h2>
+          <p>Smart pricing updates instantly and every order is saved in this browser so it survives refreshes.</p>
+        </div>
+
+        <div class="order-grid">
+          <form class="glass-card order-form animate-in" id="orderForm" style="--delay:0.1s">
+            <input id="orderName" placeholder="Name" required />
+            <input id="orderPhone" placeholder="Phone" required />
+            <textarea id="orderAddress" placeholder="Delivery address" rows="3" required></textarea>
+            <select id="productType"></select>
+            <input id="quantity" type="number" min="1" value="1" />
+            <div class="toggle-group" role="group" aria-label="Buy or rent">
+              <button class="active ripple-btn" type="button" data-mode="buy">Buy</button>
+              <button class="ripple-btn" type="button" data-mode="rent">Rent</button>
+            </div>
+            <button class="primary-action full ripple-btn" type="submit">Place order</button>
+            <p class="form-status" id="orderStatus"></p>
+          </form>
+
+          <div class="glass-card price-card animate-in" style="--delay:0.2s">
+            <p class="kicker">Smart pricing</p>
+            <h3 id="priceProduct">Full DIY kit</h3>
+            <div class="price-card-shell">
+              <div class="custom-cart-summary" id="customCartSummary"></div>
+              <div class="price-card-bottom">
+                <div class="price-lines" id="priceLines"></div>
+                <div class="delivery-card">
+                  <span>&#128666;</span>
+                  <div>
+                    <strong id="deliveryTime">3-4 days</strong>
+                    <p>Estimated delivery based on quantity and mode.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card order-history animate-in" style="--delay:0.3s">
+          <div class="card-head">
+            <div>
+              <p class="kicker">Admin view</p>
+              <h3>Recent stored orders</h3>
+            </div>
+            <button class="secondary-action ripple-btn" id="clearOrders" type="button">Clear</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Product</th><th>Mode</th><th>Qty</th><th>Total</th><th>Delivery</th></tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPACT -->
+      <section class="screen" id="impact" aria-labelledby="impactTitle">
+        <div class="section-intro animate-in">
+          <p class="kicker">Impact intelligence</p>
+          <h2 id="impactTitle">Track personal behavior and <span class="gradient-text">community change</span>.</h2>
+          <p>Awareness becomes useful when it produces measurable action: purifier usage, components built, reduced exposure, and shared feedback.</p>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-left">
+            <div class="glass-card calculator-card animate-in" style="--delay:0.1s">
+              <h3>&#129504; Smart Simulation</h3>
+              <label>Usage hours <strong id="hoursLabel">4</strong>
+                <input id="usageHours" type="range" min="1" max="12" value="4" />
+              </label>
+              <label>Room size (sq ft)
+                <input id="roomSize" type="number" min="40" value="120" />
+              </label>
+              <div class="impact-result">
+                <span>Estimated AQI Reduction</span>
+                <strong id="pollutionReduced">202 g</strong>
+                <p id="healthEstimate">75% cleaner indoor exposure estimate</p>
+              </div>
+              <div class="health-level-bar">
+                <span class="kicker">Health Improvement Level</span>
+                <div class="level-track">
+                  <div class="level-fill" id="healthLevelFill"></div>
+                </div>
+                <div class="level-labels">
+                  <span>Low</span><span>Moderate</span><span>High</span><span>Excellent</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card air-sim-card animate-in" style="--delay:0.08s">
+              <p class="kicker">Air simulation</p>
+              <h4>Polluted air to filtered flow</h4>
+              <div class="air-sim-stage">
+                <div class="air-sim-lane polluted">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="air-sim-filter-core">Filter core</div>
+                <div class="air-sim-lane clean">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="air-sim-meter" id="airSimCount">0% reduced</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-right">
+            <div class="metric-grid" id="metricGrid"></div>
+
+            <!-- Gamification -->
+            <div class="glass-card gamification-card animate-in" style="--delay:0.25s">
+              <div class="gamification-header">
+                <span class="gamification-icon">&#127942;</span>
+                <div>
+                  <h4>Your Impact Score</h4>
+                  <p id="impactScore">You saved <strong>0%</strong> pollution today</p>
+                </div>
+              </div>
+              <div class="badge-grid" id="badgeGrid">
+                <!-- Badges rendered by JS -->
+              </div>
+            </div>
+
+            <div class="glass-card atmosphere-card animate-in" style="--delay:0.28s">
+              <div class="earth-stage" aria-hidden="true">
+                <div class="earth"><span></span><span></span><span></span></div>
+                <i class="air-wave wave-one"></i>
+                <i class="air-wave wave-two"></i>
+              </div>
+              <div>
+                <p class="kicker">Air wave model</p>
+                <h4>Cleaner indoor airflow visualized</h4>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="glass-card scenario-panel animate-in" style="--delay:0.3s">
+            <p class="kicker">Real-world implementation</p>
+            <h3>Where the product helps</h3>
+            <div class="scenario-grid" id="scenarioGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEARN -->
+      <section class="screen" id="learn" aria-labelledby="learnTitle">
+        <div class="section-intro animate-in">
+          <p class="kicker">Education hub</p>
+          <h2 id="learnTitle">Clear knowledge, <span class="gradient-text">practical next steps</span>.</h2>
+          <p>Air pollution causes millions of premature deaths globally, and indoor air is not always safe. Breathe Easy combines emotional urgency with direct, affordable action.</p>
+        </div>
+
+        <div class="education-grid" id="educationGrid"></div>
+        <div class="glass-card startup-card animate-in" style="--delay:0.2s">
+          <p class="kicker">Product positioning</p>
+          <h3>Startup MVP, social impact platform, smart environmental system.</h3>
+          <div class="timeline">
+            <article><b>Problem</b><span>People know air pollution is dangerous but lack affordable action.</span></article>
+            <article><b>Solution</b><span>A guided DIY purifier makes action immediate and teachable.</span></article>
+            <article><b>Impact</b><span>Behavior nudges, orders, and feedback create a measurable loop.</span></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEEDBACK -->
+      <section class="screen" id="feedback" aria-labelledby="feedbackTitle">
+        <div class="section-intro animate-in">
+          <p class="kicker">Community feedback</p>
+          <h2 id="feedbackTitle">Users help improve the <span class="gradient-text">product and design</span>.</h2>
+          <p>Ratings and comments are stored locally in this three-file build and displayed instantly.</p>
+        </div>
+
+        <div class="feedback-grid">
+          <form class="glass-card feedback-form animate-in" id="feedbackForm" style="--delay:0.1s">
+            <div class="feedback-form-head">
+              <p class="kicker">Share feedback</p>
+              <h3>Tell us what changed</h3>
+            </div>
+            <input id="feedbackName" placeholder="Name" required />
+            <input id="feedbackLocation" placeholder="Location" value="Delhi" />
+            <div class="stars" id="starPicker" aria-label="Star rating"></div>
+            <textarea id="feedbackComment" placeholder="What changed for you?" rows="4" required></textarea>
+            <button class="primary-action full ripple-btn" type="submit">Submit feedback</button>
+          </form>
+          <div class="glass-card feedback-list-panel animate-in" style="--delay:0.2s">
+            <div class="feedback-list-head">
+              <div>
+                <p class="kicker">Community notes</p>
+                <h3>Live feedback list</h3>
+              </div>
+              <span class="feedback-count" id="feedbackCount">0 entries</span>
+            </div>
+            <div class="feedback-list" id="feedbackList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="team" aria-labelledby="teamTitle">
+        <div class="section-intro animate-in">
+          <p class="kicker">Lead team</p>
+          <h2 id="teamTitle">Creative Minds</h2>
+          <p>A cleaner-air platform only works when the product vision, field research, and operational execution stay aligned.</p>
+        </div>
+
+        <div class="glass-card lead-section animate-in" style="--delay:0.12s">
+          <p class="kicker">Vision and mission</p>
+          <h3>Make clean air accessible, affordable, and actionable.</h3>
+          <div class="lead-grid">
+            <article>
+              <strong>Vision</strong>
+              <p>Make clean air accessible, affordable, and actionable for urban populations through smart DIY solutions.</p>
+            </article>
+            <article>
+              <strong>Mission</strong>
+              <p>Empower individuals to take control of indoor air quality using low-cost technology, data awareness, and guided assembly systems that create measurable environmental impact.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="team-section-head animate-in" style="--delay:0.18s">
+          <p class="kicker">Core team</p>
+          <h3>Creative Minds</h3>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+    </main>
+
+    <!-- AUTH MODAL - Upgraded -->
+    <div class="auth-modal" id="authModal" aria-hidden="true">
+      <div class="auth-modal-overlay" id="authOverlay"></div>
+      <div class="auth-container glass-card">
+        <div class="auth-split">
+          <div class="auth-brand-side">
+            <div class="auth-brand-content">
+              <div class="auth-logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.85 0 3.58-.5 5.07-1.37"/><path d="M17 8c-2 0-4 2-4 4s2 4 4 4 4-2 4-4-2-4-4-4z"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <h2>Breathe Easy</h2>
+              <p>Join the movement for cleaner air. Build, track, and make a real impact.</p>
+              <div class="auth-brand-particles" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="auth-form-side">
+            <button class="icon-button close-modal" id="closeAuth" type="button" aria-label="Close">&times;</button>
+
+            <div class="auth-tabs">
+              <button class="auth-tab active" data-auth="login" type="button">Login</button>
+              <button class="auth-tab" data-auth="signup" type="button">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form-content" id="loginForm">
+              <h3>Welcome back</h3>
+              <p class="auth-subtitle">Sign in to your account</p>
+              <div class="input-group">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="input-group">
+                <label for="loginPassword">Password</label>
+                <div class="password-wrapper">
+                  <input id="loginPassword" type="password" placeholder="Password" required />
+                  <button class="password-toggle" type="button" data-target="loginPassword" aria-label="Show password">Show</button>
+                </div>
+              </div>
+              <div class="captcha-box" id="loginCaptcha">
+                <span class="captcha-label">&#128274; Verify:</span>
+                <span class="captcha-question" id="loginCaptchaQ"></span>
+                <input class="captcha-input" id="loginCaptchaA" type="number" placeholder="?" required />
+              </div>
+              <div class="auth-error" id="loginError"></div>
+              <button class="primary-action full ripple-btn" type="submit">Sign In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form-content hidden" id="signupForm">
+              <h3>Create account</h3>
+              <p class="auth-subtitle">Start your clean air journey</p>
+              <div class="input-group">
+                <label for="signupName">Full Name</label>
+                <input id="signupName" placeholder="John Doe" required />
+              </div>
+              <div class="input-group">
+                <label for="signupEmail">Email</label>
+                <input id="signupEmail" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="input-group">
+                <label for="signupPassword">Password</label>
+                <div class="password-wrapper">
+                  <input id="signupPassword" type="password" placeholder="Min 6 characters" required minlength="6" />
+                  <button class="password-toggle" type="button" data-target="signupPassword" aria-label="Show password">Show</button>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="signupLocation">Location</label>
+                <select id="signupLocation"></select>
+              </div>
+              <div class="captcha-box" id="signupCaptcha">
+                <span class="captcha-label">&#128274; Verify:</span>
+                <span class="captcha-question" id="signupCaptchaQ"></span>
+                <input class="captcha-input" id="signupCaptchaA" type="number" placeholder="?" required />
+              </div>
+              <div class="auth-error" id="signupError"></div>
+              <button class="primary-action full ripple-btn" type="submit">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="manual-modal" id="manualModal" aria-hidden="true">
+      <div class="manual-modal-overlay" id="manualOverlay"></div>
+      <div class="manual-panel">
+        <button class="icon-button manual-close" id="closeManual" type="button" aria-label="Close manual">&times;</button>
+        <div class="manual-blueprint" id="manualBlueprint"></div>
+      </div>
+    </div>
+
+    <div class="info-modal" id="pollutantModal" aria-hidden="true">
+      <div class="info-modal-overlay" id="pollutantOverlay"></div>
+      <div class="info-panel glass-card">
+        <button class="icon-button info-close" id="closePollutant" type="button" aria-label="Close pollutant details">&times;</button>
+        <p class="kicker">Pollutant details</p>
+        <h3 id="pollutantTitle">PM2.5</h3>
+        <p id="pollutantAbout"></p>
+        <div class="info-grid">
+          <article>
+            <strong>Why it matters</strong>
+            <p id="pollutantDanger"></p>
+          </article>
+          <article>
+            <strong>Safer range</strong>
+            <p id="pollutantSafe"></p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="exit-modal" id="exitModal" aria-hidden="true">
+      <div class="exit-panel glass-card">
+        <p class="kicker">Before you go</p>
+        <h3>Thank you for visiting Breathe Easy &#127807;</h3>
+        <p>Your cleaner-air plan is saved in this browser. Come back any time to continue the build.</p>
+        <div class="button-row">
+          <button class="secondary-action ripple-btn" id="dismissExit" type="button">Stay here</button>
+          <button class="primary-action ripple-btn" id="closeExitNote" type="button">Close note</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-modal" id="timerModal" aria-hidden="true">
+      <div class="timer-modal-overlay" id="timerOverlay"></div>
+      <div class="timer-panel glass-card">
+        <p class="kicker">Purifier timer</p>
+        <h3>Start a refresh cycle</h3>
+        <div class="timer-input-grid">
+          <label>
+            <span>Minutes</span>
+            <input id="timerMinutes" type="number" min="1" max="240" value="15" required />
+          </label>
+          <label>
+            <span>Seconds (optional)</span>
+            <input id="timerSeconds" type="number" min="0" max="59" value="0" />
+          </label>
+        </div>
+        <div class="button-row">
+          <button class="secondary-action ripple-btn" id="cancelTimer" type="button">Cancel</button>
+          <button class="primary-action ripple-btn" id="startTimerConfirm" type="button">Start</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-done-modal" id="timerDoneModal" aria-hidden="true">
+      <div class="timer-done-overlay" id="timerDoneOverlay"></div>
+      <div class="timer-done-panel glass-card">
+        <p class="kicker">Cycle complete</p>
+        <h3>&#9200; Purifier cycle completed! Air refreshed.</h3>
+        <button class="primary-action ripple-btn" id="closeTimerDone" type="button">Close</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="content.js"></script>
+  </body>
+</html>
